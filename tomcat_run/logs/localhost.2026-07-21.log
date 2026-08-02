@@ -1,0 +1,64 @@
+21-Jul-2026 10:43:49.970 SEVERE [http-nio-8080-exec-2] org.apache.catalina.core.StandardWrapperValve.invoke Servlet.service() for servlet [jsp] in context with path [/EmployeePayroll] threw exception [org.apache.jasper.JasperException: Unable to compile class for JSP: 
+
+An error occurred at line: [13] in the jsp file: [/employee/change-password.jsp]
+The method updatePassword(String, String, String) is undefined for the type EmployeeDAO
+10:       String confPass = request.getParameter("confPassword");
+11:       
+12:       if (newPass != null && newPass.equals(confPass) && empId != null) {
+13:           boolean ok = empDAO.updatePassword(empId, curr, newPass);
+14:           if (ok) {
+15:               request.setAttribute("msg", "Password updated successfully.");
+16:           } else {
+
+
+Stacktrace:] with root cause
+	org.apache.jasper.JasperException: Unable to compile class for JSP: 
+
+An error occurred at line: [13] in the jsp file: [/employee/change-password.jsp]
+The method updatePassword(String, String, String) is undefined for the type EmployeeDAO
+10:       String confPass = request.getParameter("confPassword");
+11:       
+12:       if (newPass != null && newPass.equals(confPass) && empId != null) {
+13:           boolean ok = empDAO.updatePassword(empId, curr, newPass);
+14:           if (ok) {
+15:               request.setAttribute("msg", "Password updated successfully.");
+16:           } else {
+
+
+Stacktrace:
+		at org.apache.jasper.compiler.DefaultErrorHandler.javacError(DefaultErrorHandler.java:70)
+		at org.apache.jasper.compiler.ErrorDispatcher.javacError(ErrorDispatcher.java:189)
+		at org.apache.jasper.compiler.JDTCompiler.generateClass(JDTCompiler.java:611)
+		at org.apache.jasper.compiler.Compiler.compile(Compiler.java:406)
+		at org.apache.jasper.compiler.Compiler.compile(Compiler.java:378)
+		at org.apache.jasper.compiler.Compiler.compile(Compiler.java:364)
+		at org.apache.jasper.JspCompilationContext.compile(JspCompilationContext.java:745)
+		at org.apache.jasper.servlet.JspServletWrapper.service(JspServletWrapper.java:444)
+		at org.apache.jasper.servlet.JspServlet.serviceJspFile(JspServlet.java:358)
+		at org.apache.jasper.servlet.JspServlet.service(JspServlet.java:309)
+		at javax.servlet.http.HttpServlet.service(HttpServlet.java:623)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:201)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:57)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+		at com.payroll.filter.AuthenticationFilter.doFilter(AuthenticationFilter.java:48)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:534)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:129)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:350)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:407)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1344)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2089)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:976)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:494)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:80)
+		at java.lang.Thread.run(Thread.java:748)

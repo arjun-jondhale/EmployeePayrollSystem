@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><wb-project deploy-name="EmployeePayroll">
+        
+    <wb-module deploy-path="/">
+                
+        <wb-resource deploy-path="/" source-path="/WebContent"/>
+                
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
+                
+        <property name="context-root" value="EmployeePayroll"/>
+                
+        <property name="java-output-path" value="/EmployeePayroll/build/classes"/>
+            
+    </wb-module>
+    
+</wb-project>
